@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO-ZE 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE3D0;
+    --paper-raised:#F7F1E3;
+    --paper-sunken:#DED2B8;
+    --ink:#1E1912;
+    --ink-soft:#4B4132;
+    --ink-mute:#7C7057;
+    --accent:#3C5240;
+    --accent-soft:#5C7360;
+    --accent-tint:rgba(60,82,64,0.10);
+    --accent2:#A5604F;
+    --accent2-soft:#BE8272;
+    --accent2-tint:rgba(165,96,79,0.10);
+    --line:rgba(30,25,18,0.15);
+    --line-strong:rgba(30,25,18,0.30);
+    --shadow:0 1px 2px rgba(30,25,18,0.07), 0 10px 28px -16px rgba(30,25,18,0.30);
+
+    --sw-oatmeal:#D9C9A6;
+    --sw-heathergrey:#9C978B;
+    --sw-sage:#8FA07F;
+    --sw-softpink:#DBB0A6;
+    --sw-forest:#3A4A32;
+    --sw-lavender:#B2A0C4;
+    --sw-blushpink:#D2A093;
+    --sw-black:#1C1A17;
+    --sw-greycheck:#8C897E;
+
+    --band-bg:#1B160E;
+    --band-fg:#EFE6D2;
+    --band-fg-soft:rgba(239,230,210,0.82);
+    --band-fg-mute:rgba(239,230,210,0.55);
+
+    --font-display:'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-body:'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+    --font-mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#161209;
+      --paper-raised:#1F1A10;
+      --paper-sunken:#0F0C07;
+      --ink:#EEE4CE;
+      --ink-soft:#CABB9C;
+      --ink-mute:#948569;
+      --accent:#8AAE8A;
+      --accent-soft:#6C8F70;
+      --accent-tint:rgba(138,174,138,0.12);
+      --accent2:#DC9C8A;
+      --accent2-soft:#C08272;
+      --accent2-tint:rgba(220,156,138,0.12);
+      --line:rgba(238,228,206,0.14);
+      --line-strong:rgba(238,228,206,0.28);
+      --shadow:0 1px 2px rgba(0,0,0,0.35), 0 10px 28px -16px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#161209;
+    --paper-raised:#1F1A10;
+    --paper-sunken:#0F0C07;
+    --ink:#EEE4CE;
+    --ink-soft:#CABB9C;
+    --ink-mute:#948569;
+    --accent:#8AAE8A;
+    --accent-soft:#6C8F70;
+    --accent-tint:rgba(138,174,138,0.12);
+    --accent2:#DC9C8A;
+    --accent2-soft:#C08272;
+    --accent2-tint:rgba(220,156,138,0.12);
+    --line:rgba(238,228,206,0.14);
+    --line-strong:rgba(238,228,206,0.28);
+    --shadow:0 1px 2px rgba(0,0,0,0.35), 0 10px 28px -16px rgba(0,0,0,0.6);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--accent);color:var(--paper-raised);}
+
+  .mono{font-family:var(--font-mono);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  .tnum{font-variant-numeric:tabular-nums;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:500;
+    margin:0;
+    text-wrap:balance;
+  }
+
+  /* ---------- shell ---------- */
+  .shell{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem);}
+
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .brand-row{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;
+    padding:1.05rem 0 .85rem;
+  }
+  .wordmark{
+    display:flex;align-items:baseline;gap:.6rem;
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    letter-spacing:.02em;
+  }
+  .wordmark .co-ze{font-weight:600;}
+  .wordmark small{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.08em;
+    color:var(--ink-mute);
+    text-transform:uppercase;
+  }
+  .brand-row .tagline{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:.9rem;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+
+  nav.tabs{
+    display:flex;gap:.25rem;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:.1rem;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    appearance:none;border:none;background:none;
+    font-family:var(--font-mono);
+    font-size:.74rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    padding:.7rem .85rem .8rem;
+    cursor:pointer;
+    white-space:nowrap;
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button[aria-selected="true"]{
+    color:var(--ink);
+    border-bottom-color:var(--accent);
+  }
+  nav.tabs button:focus-visible, button:focus-visible, a:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  main{padding:clamp(2rem,4vw,3.25rem) 0 5rem;}
+  .panel{display:none;}
+  .panel.active{display:block;animation:rise .35s ease both;}
+  @media (prefers-reduced-motion: reduce){
+    .panel.active{animation:none;}
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(6px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .panel-head{margin-bottom:2.25rem;}
+  .panel-head .eyebrow{margin-bottom:.5rem;}
+  .panel-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);}
+  .panel-head p.lede{
+    margin:.65rem 0 0;
+    max-width:62ch;
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+
+  section.block{margin-bottom:3rem;}
+  section.block:last-child{margin-bottom:0;}
+  .block-title{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    margin:0 0 1rem;
+    padding-bottom:.5rem;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- overview hero ---------- */
+  .hero{
+    background:var(--band-bg);
+    color:var(--band-fg);
+    border-radius:14px;
+    padding:clamp(2rem,5vw,3.5rem);
+    margin-bottom:2.25rem;
+  }
+  .hero .eyebrow{color:var(--band-fg-mute);}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    color:var(--band-fg);
+    line-height:.98;
+    margin:.5rem 0 .35rem;
+  }
+  .hero .sub{
+    font-size:clamp(1.05rem,2vw,1.3rem);
+    color:var(--band-fg-soft);
+    margin-bottom:.9rem;
+  }
+  .hero .tag{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:clamp(1rem,1.6vw,1.2rem);
+    color:var(--sw-oatmeal);
+  }
+
+  .kpi-strip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:2.5rem;
+  }
+  .kpi{
+    background:var(--paper-raised);
+    padding:1.15rem 1.3rem;
+  }
+  .kpi .num{
+    font-family:var(--font-mono);
+    font-size:clamp(1.4rem,2.6vw,1.85rem);
+    color:var(--accent);
+    display:block;
+  }
+  .kpi .lbl{
+    font-size:.8rem;
+    color:var(--ink-mute);
+    margin-top:.2rem;
+    display:block;
+  }
+
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.5rem;
+  }
+  @media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1.5rem 1.6rem;
+    box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.15rem;margin-bottom:.9rem;}
+  .card ul.plain{list-style:none;margin:0;padding:0;}
+  .card ul.plain li{margin-bottom:1rem;}
+  .card ul.plain li:last-child{margin-bottom:0;}
+  .card ul.plain .h{font-weight:600;font-size:.95rem;display:block;margin-bottom:.2rem;}
+  .card ul.plain .d{color:var(--ink-soft);font-size:.92rem;}
+
+  .flag-card{
+    border-color:var(--accent2-soft);
+    background:linear-gradient(var(--accent2-tint),var(--accent2-tint)), var(--paper-raised);
+  }
+  .flag-card .eyebrow{color:var(--accent2);}
+  .flag-card .rec{
+    margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line-strong);
+  }
+  .flag-card .rec .h{color:var(--accent2);}
+  .chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+  .chip{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.02em;
+    padding:.3rem .6rem;
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    color:var(--ink-soft);
+    background:var(--paper-sunken);
+  }
+
+  /* ---------- product ---------- */
+  .spec-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start;}
+  @media (max-width:800px){.spec-wrap{grid-template-columns:1fr;}}
+  .spec-left .code{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:.85rem;
+    letter-spacing:.03em;
+  }
+  .spec-left h2.product-name{
+    font-size:clamp(2.1rem,4.5vw,3rem);
+    margin:.3rem 0 1rem;
+  }
+  blockquote.pull{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:1.3rem;
+    line-height:1.4;
+    color:var(--ink-soft);
+    margin:1.2rem 0 0;
+    padding-left:1rem;
+    border-left:2px solid var(--accent);
+  }
+  dl.spec-list{margin:0;display:grid;gap:1.1rem;}
+  dl.spec-list div{border-bottom:1px solid var(--line);padding-bottom:1rem;}
+  dl.spec-list div:last-child{border-bottom:none;}
+  dl.spec-list dt{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    margin-bottom:.35rem;
+  }
+  dl.spec-list dd{margin:0;font-size:.98rem;}
+
+  .swatch-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .swatch{display:flex;align-items:center;gap:.45rem;}
+  .swatch .dot{
+    width:18px;height:18px;border-radius:50%;
+    border:1px solid var(--line-strong);
+    flex:none;
+  }
+  .swatch .name{font-size:.85rem;color:var(--ink-soft);}
+  .swatch.check .dot{
+    background-image:repeating-linear-gradient(45deg, var(--sw-greycheck) 0 2px, transparent 2px 5px);
+    background-color:#C9C4B6;
+  }
+
+  .cd-recs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem;
+  }
+  @media (max-width:820px){.cd-recs{grid-template-columns:1fr;}}
+  .rec-card{
+    border:1px solid var(--line);border-radius:12px;
+    padding:1.3rem 1.4rem;background:var(--paper-raised);
+  }
+  .rec-card .n{
+    font-family:var(--font-mono);color:var(--accent);font-size:.8rem;
+    display:block;margin-bottom:.5rem;
+  }
+  .rec-card h4{font-size:1.02rem;margin-bottom:.5rem;line-height:1.3;}
+  .rec-card p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+
+  .daytimeline{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  @media (max-width:700px){.daytimeline{grid-template-columns:1fr 1fr;}}
+  .day-cell{background:var(--paper-raised);padding:1.1rem 1.2rem;}
+  .day-cell .time{font-family:var(--font-mono);font-size:1.05rem;color:var(--accent);}
+  .day-cell .cw{display:flex;align-items:center;gap:.4rem;margin:.5rem 0 .4rem;font-weight:600;font-size:.9rem;}
+  .day-cell .cw .dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-strong);}
+  .day-cell .scene{font-size:.85rem;color:var(--ink-soft);}
+
+  .beanie-compare{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem;}
+  @media (max-width:700px){.beanie-compare{grid-template-columns:1fr;}}
+  .tier-card{border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.5rem;background:var(--paper-raised);}
+  .tier-card .tier{
+    font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.25rem .55rem;border-radius:999px;display:inline-block;margin-bottom:.7rem;
+  }
+  .tier-card.essential .tier{background:var(--accent-tint);color:var(--accent);}
+  .tier-card.limited .tier{background:var(--accent2-tint);color:var(--accent2);}
+  .tier-card h4{font-size:1.15rem;margin-bottom:.15rem;}
+  .tier-card .code{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-mute);margin-bottom:.7rem;display:block;}
+  .tier-card p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+  .system-row{
+    display:flex;align-items:stretch;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;
+  }
+  .system-row .piece{
+    flex:1 1 160px;
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;
+    padding:1.1rem 1.2rem;
+  }
+  .system-row .piece h4{font-size:.98rem;margin-bottom:.4rem;}
+  .system-row .piece p{margin:0;font-size:.83rem;color:var(--ink-soft);}
+  .system-row .plus{
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:1.6rem;color:var(--ink-mute);
+    flex:0 0 auto;padding:0 .25rem;
+  }
+  .system-row .equals{
+    flex:1 1 190px;
+    background:var(--accent);color:var(--paper-raised);
+    border-radius:12px;padding:1.1rem 1.2rem;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .system-row .equals .name{font-family:var(--font-display);font-size:1.15rem;font-weight:500;}
+  .system-row .equals small{font-family:var(--font-mono);font-size:.72rem;opacity:.85;}
+
+  /* ---------- season timeline ---------- */
+  .drop-callout{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--font-mono);font-size:.76rem;
+    background:var(--accent-tint);color:var(--accent);
+    border-radius:999px;padding:.35rem .7rem;margin-bottom:1.25rem;
+  }
+
+  .drop-timeline{display:flex;flex-direction:column;gap:0;}
+  .drop-node{
+    display:grid;grid-template-columns:32px 1fr;gap:1.1rem;
+    position:relative;
+  }
+  .drop-node .rail{
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .drop-node .rail .dot{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--ink);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:.78rem;
+    flex:none;
+  }
+  .drop-node .rail .line{
+    width:1px;flex:1;background:var(--line-strong);margin:.25rem 0;
+    min-height:2rem;
+  }
+  .drop-node:last-child .rail .line{display:none;}
+  .drop-node .content{padding-bottom:2.1rem;}
+  .drop-node .content .top{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.5rem;
+  }
+  .drop-node .content .name{font-family:var(--font-display);font-size:1.35rem;}
+  .drop-node .content .date{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-mute);}
+  .drop-node .content .badge{
+    font-family:var(--font-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;
+    background:var(--accent2-tint);color:var(--accent2);padding:.2rem .5rem;border-radius:4px;
+  }
+  .drop-node .content .product{font-size:.98rem;margin-bottom:.6rem;color:var(--ink-soft);}
+  .drop-node .figs{
+    display:flex;flex-wrap:wrap;gap:1.6rem;margin-bottom:.7rem;
+  }
+  .drop-node .figs div{font-family:var(--font-mono);font-size:.85rem;}
+  .drop-node .figs span{display:block;font-family:var(--font-body);font-size:.72rem;color:var(--ink-mute);margin-top:.15rem;}
+  .drop-node .why{
+    font-size:.87rem;color:var(--ink-soft);
+    border-left:2px solid var(--line-strong);padding-left:.8rem;
+  }
+
+  .lineup-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;margin-top:1.5rem;
+  }
+  .garment-card{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;
+    padding:1.2rem 1.3rem;
+  }
+  .garment-card h4{font-size:1.02rem;margin-bottom:.6rem;line-height:1.3;}
+  .garment-card .swatch-row{margin-bottom:.8rem;}
+  .garment-card .stats{
+    display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;
+    border-top:1px solid var(--line);padding-top:.7rem;
+  }
+  .garment-card .stats div{font-size:.8rem;}
+  .garment-card .stats b{
+    font-family:var(--font-mono);display:block;font-size:.92rem;color:var(--ink);font-weight:500;
+  }
+  .garment-card .stats .lbl{color:var(--ink-mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ---------- economics ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-raised);}
+  table.econ{width:100%;border-collapse:collapse;min-width:640px;}
+  table.econ th, table.econ td{
+    text-align:left;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);
+    font-size:.9rem;
+  }
+  table.econ thead th{
+    font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-mute);font-weight:500;
+  }
+  table.econ tbody tr:last-child td{border-bottom:none;}
+  table.econ td.num, table.econ th.num{font-family:var(--font-mono);text-align:right;}
+  table.econ td.style{font-weight:600;}
+  table.econ tfoot td{
+    border-top:1px solid var(--line-strong);border-bottom:none;
+    font-family:var(--font-mono);font-weight:500;
+  }
+
+  .margin-bars{margin-top:1.75rem;display:grid;gap:.65rem;}
+  .mbar-row{display:grid;grid-template-columns:180px 1fr 52px;gap:.8rem;align-items:center;}
+  @media (max-width:640px){.mbar-row{grid-template-columns:110px 1fr 44px;}}
+  .mbar-row .lbl{font-size:.85rem;}
+  .mbar-track{position:relative;height:10px;background:var(--paper-sunken);border-radius:6px;overflow:hidden;}
+  .mbar-track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px;}
+  .mbar-track .target{
+    position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--accent2);
+  }
+  .mbar-row .val{font-family:var(--font-mono);font-size:.85rem;text-align:right;}
+  .margin-legend{margin-top:.6rem;font-size:.78rem;color:var(--ink-mute);}
+  .margin-legend .sw{display:inline-block;width:10px;height:2px;background:var(--accent2);vertical-align:middle;margin-right:.35rem;}
+
+  .totals-strip{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    margin-top:1.75rem;
+  }
+  .totals-strip .t{background:var(--paper-raised);padding:1.1rem 1.25rem;}
+  .totals-strip .t .num{font-family:var(--font-mono);font-size:1.4rem;color:var(--accent);}
+  .totals-strip .t .lbl{display:block;font-size:.78rem;color:var(--ink-mute);margin-top:.2rem;}
+
+  /* ---------- brand & campaign ---------- */
+  .position-block{
+    background:var(--band-bg);color:var(--band-fg);border-radius:14px;
+    padding:clamp(2rem,5vw,3rem);margin-bottom:2.5rem;
+  }
+  .position-block h2{
+    font-family:var(--font-display);font-style:italic;color:var(--band-fg);
+    font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem;
+  }
+  .position-block p{
+    max-width:60ch;color:var(--band-fg-soft);font-size:1.02rem;margin:0 0 1.4rem;
+  }
+  .position-block .tag{
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.05em;color:var(--sw-oatmeal);
+  }
+
+  .campaign-scenes{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  @media (max-width:760px){.campaign-scenes{grid-template-columns:1fr 1fr;}}
+  .scene-cell{background:var(--paper-raised);padding:1.1rem 1.2rem;}
+  .scene-cell .time{font-family:var(--font-mono);color:var(--accent);font-size:1rem;}
+  .scene-cell .cw{font-weight:600;font-size:.85rem;margin:.4rem 0 .3rem;}
+  .scene-cell p{margin:0;font-size:.82rem;color:var(--ink-soft);}
+  .finale-card{
+    margin-top:1px;
+    background:var(--accent);color:var(--paper-raised);
+    border-radius:0 0 12px 12px;
+    padding:1.3rem 1.4rem;
+  }
+  .finale-card .time{font-family:var(--font-mono);font-size:.85rem;opacity:.85;}
+  .finale-card p{margin:.4rem 0 0;font-size:.92rem;}
+
+  .rollout-steps{display:grid;gap:0;margin-top:1.25rem;}
+  .rollout-row{
+    display:grid;grid-template-columns:130px 1.4fr 1fr;gap:1.4rem;
+    padding:1rem 0;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .rollout-row:last-child{border-bottom:none;}
+  @media (max-width:700px){.rollout-row{grid-template-columns:1fr;gap:.35rem;}}
+  .rollout-row .phase{font-family:var(--font-mono);font-size:.82rem;color:var(--accent);}
+  .rollout-row .content{font-size:.92rem;}
+  .rollout-row .objective{font-size:.85rem;color:var(--ink-mute);font-style:italic;font-family:var(--font-display);}
+
+  .dist-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;margin-top:1.5rem;}
+  @media (max-width:800px){.dist-grid{grid-template-columns:1fr;}}
+  .angle-list{display:grid;gap:.8rem;margin-top:.9rem;}
+  .angle{
+    display:grid;grid-template-columns:34px 1fr;gap:.8rem;
+    padding:.85rem 1rem;background:var(--paper-sunken);border-radius:10px;
+  }
+  .angle .letter{
+    font-family:var(--font-mono);font-weight:500;color:var(--accent);
+    background:var(--accent-tint);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  }
+  .angle h5{margin:0 0 .2rem;font-size:.9rem;}
+  .angle p{margin:0;font-size:.82rem;color:var(--ink-soft);}
+
+  /* ---------- production ---------- */
+  .do-not{
+    display:flex;align-items:center;gap:.7rem;
+    background:var(--accent2-tint);border:1px solid var(--accent2-soft);
+    border-radius:10px;padding:1rem 1.3rem;margin-bottom:1.75rem;
+    font-family:var(--font-mono);font-size:.85rem;color:var(--accent2);
+  }
+  .checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;}
+  .check-card{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.3rem;
+  }
+  .check-card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;}
+  .check-card h4{font-size:.98rem;}
+  .status{
+    font-family:var(--font-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;
+    padding:.2rem .5rem;border-radius:4px;background:var(--accent2-tint);color:var(--accent2);
+    flex:none;white-space:nowrap;
+  }
+  .check-card p{margin:0;font-size:.86rem;color:var(--ink-soft);}
+
+  .obsess-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+
+  .opportunity-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;}
+  @media (max-width:800px){.opportunity-wrap{grid-template-columns:1fr;}}
+  .codes-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+  .codes-list li{
+    padding:.65rem .9rem;background:var(--paper-sunken);border-radius:8px;font-size:.88rem;
+  }
+  .chapters{display:grid;gap:.7rem;}
+  .chapter{
+    display:grid;grid-template-columns:70px 1fr;gap:.9rem;align-items:baseline;
+    padding-bottom:.7rem;border-bottom:1px solid var(--line);
+  }
+  .chapter:last-child{border-bottom:none;}
+  .chapter .id{font-family:var(--font-mono);color:var(--ink-mute);font-size:.82rem;}
+  .chapter .nm{font-weight:600;font-size:.92rem;}
+
+  /* ---------- the ask ---------- */
+  .ask-grid{display:grid;gap:1.1rem;}
+  .ask-card{
+    display:grid;grid-template-columns:56px 1fr;gap:1.2rem;
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;
+    padding:1.4rem 1.5rem;
+  }
+  @media (max-width:600px){.ask-card{grid-template-columns:1fr;}}
+  .ask-card .num{
+    font-family:var(--font-display);font-size:2rem;color:var(--accent);line-height:1;
+  }
+  .ask-card h4{font-size:1.1rem;margin-bottom:.4rem;}
+  .ask-card p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+  .ask-card .cost{
+    display:inline-block;margin-top:.6rem;font-family:var(--font-mono);font-size:.82rem;
+    background:var(--accent-tint);color:var(--accent);padding:.3rem .6rem;border-radius:6px;
+  }
+
+  .assumptions{
+    margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--line);
+  }
+  .assumptions ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--ink-soft);font-size:.88rem;}
+  .assumptions li{margin-bottom:.5rem;}
+
+  footer.site{
+    border-top:1px solid var(--line);
+    padding:2rem 0 3rem;
+  }
+  footer.site .shell{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;
+    font-family:var(--font-mono);font-size:.75rem;color:var(--ink-mute);
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="shell">
+    <div class="brand-row">
+      <div class="wordmark"><span class="co-ze">CO·ZE</span><small>INC. — FW26/27 INTERNAL PLAN</small></div>
+      <div class="tagline">Better days ahead.</div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Plan sections">
+      <button role="tab" data-target="overview">Overview</button>
+      <button role="tab" data-target="product">The Product</button>
+      <button role="tab" data-target="season">Season Plan</button>
+      <button role="tab" data-target="economics">Economics</button>
+      <button role="tab" data-target="brand">Brand &amp; Campaign</button>
+      <button role="tab" data-target="production">Production</button>
+      <button role="tab" data-target="ask">The Ask</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="panel" id="overview" role="tabpanel">
+    <div class="hero">
+      <div class="eyebrow">Prepared for the CO-ZE Inc. Board — Abubacarr · Kevin · Kobbie</div>
+      <h1>CO-ZE 001</h1>
+      <div class="sub">The Everyday Set — Fall/Winter Collection Board Pitch</div>
+      <div class="tag">Better days ahead. Made for the days in between.</div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><span class="num tnum">4</span><span class="lbl">Numbered drops</span></div>
+      <div class="kpi"><span class="num tnum">1</span><span class="lbl">Restock capsule</span></div>
+      <div class="kpi"><span class="num tnum">70–72%</span><span class="lbl">Target gross margin</span></div>
+      <div class="kpi"><span class="num tnum">850</span><span class="lbl">Units across the season</span></div>
+      <div class="kpi"><span class="num tnum">$41K–$59K</span><span class="lbl">Season revenue potential</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:.6rem;">Recap — where CO-ZE stands today</div>
+        <ul class="plain">
+          <li><span class="h">Relaunch in motion</span><span class="d">No product released or posted since last October. This is the first hero drop of the reset — production, content, and sales infra are being rebuilt in parallel.</span></li>
+          <li><span class="h">New manufacturing partner</span><span class="d">Dongguan Meiyue Garment Co. (contact: Sunny Zhou) is now on board after the prior sample order went dark. Sample Round 1 is in progress for the tracksuit + beanies.</span></li>
+          <li><span class="h">Clear ownership</span><span class="d">Abubacarr — Production. Kevin — Content. Kobbie — Ops. This plan is the shared reference to align all three lanes behind one launch.</span></li>
+        </ul>
+      </div>
+
+      <div class="card flag-card">
+        <div class="eyebrow">Decision needed — flagging for the board</div>
+        <h3 style="margin-top:.6rem;">The source files don't agree on a season.</h3>
+        <p style="margin:0;color:var(--ink-soft);font-size:.92rem;">The tracksuit tech pack is labeled SS26. The beanie reference sheet is labeled Fall/Winter 2025. Both documents flag this mismatch themselves — it was never resolved before sampling began.</p>
+        <div class="rec">
+          <span class="h">Recommendation</span>
+          <span class="d" style="font-size:.92rem;color:var(--ink-soft);">420 GSM heavyweight fleece and fuzzy-knit beanies read as a Fall/Winter product, not Spring/Summer. Launch as CO-ZE's F/W debut — it also buys production more runway for lab dips, fiber confirmation, and pant grading.</span>
+          <div class="chip-row">
+            <span class="chip">Style codes → "CO-ZE 001 — FW"</span>
+            <span class="chip">Campaign shifts to fall window</span>
+            <span class="chip">Same 4 colors, restyled for cold</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCT ===================== -->
+  <section class="panel" id="product" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">01 — The hero product</div>
+      <h2>Not another sweatsuit.</h2>
+      <p class="lede">It's the first chapter of a design language. The tech pack gives CO-ZE a hero product with a recognizable silhouette, restrained tonal branding, and a hidden brand line inside the neck.</p>
+    </div>
+
+    <section class="block">
+      <div class="spec-wrap">
+        <div class="spec-left">
+          <div class="code">COZE-TS-001</div>
+          <h2 class="product-name">Semi-Oversized Tracksuit</h2>
+          <blockquote class="pull">"Sold right, COZE-TS-001 stops being 'our new tracksuit' and becomes COZE 001 — the piece that introduces the next version of CO-ZE."</blockquote>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Category</dt><dd>2-piece set — crewneck + sweatpant</dd></div>
+          <div><dt>Fabrication</dt><dd>420 GSM heavyweight cotton fleece</dd></div>
+          <div><dt>Fit</dt><dd>Crew: semi-oversized, boxy, dropped shoulder &nbsp;·&nbsp; Pant: relaxed wide leg, tapered stack</dd></div>
+          <div><dt>Colorways</dt><dd>
+            <div class="swatch-row">
+              <span class="swatch"><span class="dot" style="background:var(--sw-oatmeal);"></span><span class="name">Oatmeal</span></span>
+              <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
+              <span class="swatch"><span class="dot" style="background:var(--sw-sage);"></span><span class="name">Sage</span></span>
+              <span class="swatch"><span class="dot" style="background:var(--sw-softpink);"></span><span class="name">Soft Pink</span></span>
+            </div>
+          </dd></div>
+          <div><dt>Companion</dt><dd>COZE knit beanie, ordered alongside samples</dd></div>
+          <div><dt>Signature details</dt><dd>Curved seam construction, tonal hidden branding, inside-neck "Better Days Ahead" wordmark</dd></div>
+        </dl>
+      </div>
+
+      <div class="cd-recs">
+        <div class="rec-card"><span class="n">01</span><h4>Lead with construction, not fabric weight</h4><p>"Shaped for everyday" beats "420 GSM heavyweight fleece." The curved seam becomes the visual signature.</p></div>
+        <div class="rec-card"><span class="n">02</span><h4>Position as a system, not 3 SKUs</h4><p>Crew + Pant + Beanie sold as "The Uniform" — a bundle that doesn't feel like a discount.</p></div>
+        <div class="rec-card"><span class="n">03</span><h4>Reframe the season</h4><p>Heavyweight fleece + knit beanies read Fall/Winter. Launch as CO-ZE's F/W debut, not a leftover SS26 line.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Colorways — one environment, four moments in the day</div>
+      <div class="daytimeline">
+        <div class="day-cell"><span class="time">06:42</span><span class="cw"><span class="dot" style="background:var(--sw-oatmeal);"></span>Oatmeal</span><span class="scene">Morning, apartment, quiet.</span></div>
+        <div class="day-cell"><span class="time">10:18</span><span class="cw"><span class="dot" style="background:var(--sw-heathergrey);"></span>Heather Grey</span><span class="scene">City, commute, headphones.</span></div>
+        <div class="day-cell"><span class="time">15:37</span><span class="cw"><span class="dot" style="background:var(--sw-sage);"></span>Sage</span><span class="scene">Friends, mixed pieces.</span></div>
+        <div class="day-cell"><span class="time">19:06</span><span class="cw"><span class="dot" style="background:var(--sw-softpink);"></span>Soft Pink</span><span class="scene">Golden hour, styled unisex.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Companion pieces — two beanies, two tiers, not merch</div>
+      <div class="beanie-compare">
+        <div class="tier-card essential">
+          <span class="tier">Essential — hero companion</span>
+          <h4>The Everyday Beanie</h4>
+          <span class="code">COZE-HB-002 — Fuzz</span>
+          <p>Clean fuzzy knit, tonal self-color embroidery, no contrast trim. Extends across all four tracksuit colorways. Ships as the companion for every tracksuit sale this launch.</p>
+        </div>
+        <div class="tier-card limited">
+          <span class="tier">Limited — hold for follow-up</span>
+          <h4>The Handfinish Beanie</h4>
+          <span class="code">COZE-HB-001 — Whipstitch</span>
+          <p>Contrast script embroidery + cream whipstitch trim on Heather Grey. Higher-contrast "heritage" execution, run in limited quantities as a collectible. Don't crowd the first launch with two ideas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Merchandising — sell a system, not three SKUs</div>
+      <div class="system-row">
+        <div class="piece"><h4>The Everyday Crew</h4><p>420 GSM · signature curved construction · semi-oversized, cropped proportion</p></div>
+        <div class="plus">+</div>
+        <div class="piece"><h4>The Everyday Pant</h4><p>Relaxed sculpted fit · articulated knee · stacked cuff</p></div>
+        <div class="plus">+</div>
+        <div class="piece"><h4>The Everyday Beanie</h4><p>Soft rib knit · tonal COZE embroidery</p></div>
+        <div class="plus">=</div>
+        <div class="equals"><span class="name">COZE 001 — The Uniform</span><small>Bundled as one purchase decision, not a discount stack</small></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== SEASON ===================== -->
+  <section class="panel" id="season" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">The full FW26/27 season</div>
+      <h2>Five moments. One season.</h2>
+      <p class="lede">Six sample-approved garments, sequenced into four numbered drops plus one restock capsule, spaced roughly six weeks apart — each sized so revenue from the prior release funds the next.</p>
+    </div>
+
+    <section class="block">
+      <div class="block-title">Release calendar</div>
+      <div class="drop-timeline">
+
+        <div class="drop-node">
+          <div class="rail"><div class="dot">01</div><div class="line"></div></div>
+          <div class="content">
+            <div class="top"><span class="name">Foundations</span><span class="date tnum">Sept 12, 2026</span><span class="badge">= COZE 001, The Uniform</span></div>
+            <div class="product">Crewneck + Jogger — Oatmeal, Heather Grey</div>
+            <div class="figs">
+              <div class="tnum">200<span>units</span></div>
+              <div class="tnum">~$2,900<span>cash out</span></div>
+              <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+            </div>
+            <div class="why">Opens with the lowest-cost, highest-margin, most wearable pieces to build cash and audience before asking people to spend on outerwear.</div>
+          </div>
+        </div>
+
+        <div class="drop-node">
+          <div class="rail"><div class="dot">02</div><div class="line"></div></div>
+          <div class="content">
+            <div class="top"><span class="name">Cold Front</span><span class="date tnum">Oct 24, 2026</span></div>
+            <div class="product">Thermal Waffle Zip Hoodie — 3 colors</div>
+            <div class="figs">
+              <div class="tnum">150<span>units</span></div>
+              <div class="tnum">~$3,450<span>cash out</span></div>
+              <div class="tnum">~$11,700 / ~$8,200<span>full sell / @70%</span></div>
+            </div>
+            <div class="why">Introduces the branded thermal hoodie as the season warms into fall — a higher price point that's still accessible.</div>
+          </div>
+        </div>
+
+        <div class="drop-node">
+          <div class="rail"><div class="dot">03</div><div class="line"></div></div>
+          <div class="content">
+            <div class="top"><span class="name">Storm Layer</span><span class="date tnum">Dec 5, 2026</span><span class="badge">Holiday gifting</span></div>
+            <div class="product">Ripstop Shell Jacket + Whipstitch Beanie</div>
+            <div class="figs">
+              <div class="tnum">150<span>units</span></div>
+              <div class="tnum">~$4,050<span>cash out</span></div>
+              <div class="tnum">~$14,400 / ~$10,100<span>full sell / @70%</span></div>
+            </div>
+            <div class="why">Lands the technical shell and beanie in early December, positioned directly into holiday gifting and peak cold.</div>
+          </div>
+        </div>
+
+        <div class="drop-node">
+          <div class="rail"><div class="dot">04</div><div class="line"></div></div>
+          <div class="content">
+            <div class="top"><span class="name">Bold Statement</span><span class="date tnum">Feb 6, 2027</span></div>
+            <div class="product">Oversized Graphic Zip Hoodie — 3 colors</div>
+            <div class="figs">
+              <div class="tnum">150<span>units</span></div>
+              <div class="tnum">~$3,750<span>cash out</span></div>
+              <div class="tnum">~$13,200 / ~$9,200<span>full sell / @70%</span></div>
+            </div>
+            <div class="why">Closes the numbered season with the boldest, most expressive piece — post-holiday, when people shop for themselves.</div>
+          </div>
+        </div>
+
+        <div class="drop-node">
+          <div class="rail"><div class="dot" style="background:var(--accent2);">R</div></div>
+          <div class="content">
+            <div class="top"><span class="name">Restock — Color Return</span><span class="date tnum">March 2027</span><span class="badge">Bridges to SS27</span></div>
+            <div class="product">Crewneck + Jogger — Sage, Soft Pink</div>
+            <div class="figs">
+              <div class="tnum">200<span>units</span></div>
+              <div class="tnum">~$2,900<span>cash out</span></div>
+              <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+            </div>
+            <div class="why">Clears the remaining sweatsuit colorways, keeps the store active in the off-cycle, and bridges into SS27 planning.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Full product lineup</div>
+      <div class="lineup-grid">
+
+        <div class="garment-card">
+          <h4>Ripstop Hooded Shell Jacket</h4>
+          <div class="swatch-row">
+            <span class="swatch check"><span class="dot"></span><span class="name">Grey Check</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-forest);"></span><span class="name">Forest Green</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">100</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">72%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$36</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$128</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+        <div class="garment-card">
+          <h4>Thermal Waffle Zip Hoodie <span style="font-weight:400;color:var(--ink-mute);font-size:.82rem;">(patch logo)</span></h4>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:var(--sw-forest);"></span><span class="name">Forest</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-black);"></span><span class="name">Black</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">150</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">71%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$23</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$78</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+        <div class="garment-card">
+          <h4>Oversized Graphic Zip Hoodie <span style="font-weight:400;color:var(--ink-mute);font-size:.82rem;">(CO'ZE print + "inc." hit)</span></h4>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:var(--sw-lavender);"></span><span class="name">Lavender</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-black);"></span><span class="name">Black</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-blushpink);"></span><span class="name">Blush Pink</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">150</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">72%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$25</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$88</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+        <div class="garment-card">
+          <h4>Whipstitch Beanie</h4>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">50</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">72%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$9</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$32</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+        <div class="garment-card">
+          <h4>Heavyweight Crewneck</h4>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:var(--sw-oatmeal);"></span><span class="name">Oatmeal</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">100</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">71%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$14</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$48</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+        <div class="garment-card">
+          <h4>Heavyweight Jogger</h4>
+          <div class="swatch-row">
+            <span class="swatch"><span class="dot" style="background:var(--sw-oatmeal);"></span><span class="name">Oatmeal</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
+          </div>
+          <div class="stats">
+            <div><b class="tnum">100</b><span class="lbl">Units</span></div>
+            <div><b class="tnum">69%</b><span class="lbl">Gross margin</span></div>
+            <div><b class="tnum">$15</b><span class="lbl">Landed / unit</span></div>
+            <div><b class="tnum">$48</b><span class="lbl">Retail</span></div>
+          </div>
+        </div>
+
+      </div>
+      <p style="font-size:.85rem;color:var(--ink-mute);margin-top:1.1rem;">Sage and Soft Pink for the crewneck/jogger are held back from Drop 1 and released in the March restock. The sweatsuit is sold as separates — a $128 set price applies only as a bundled promo, never a forced pairing.</p>
+    </section>
+  </section>
+
+  <!-- ===================== ECONOMICS ===================== -->
+  <section class="panel" id="economics" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">Unit economics</div>
+      <h2>Designed to fund the next move.</h2>
+      <p class="lede">Landed costs assume a 50-unit-per-style/color MOQ from Dongguan Meiyue. Retail is set at a ~3.2–3.5x markup, targeting a consistent ~70–72% gross margin across the line.</p>
+    </div>
+
+    <section class="block">
+      <div class="table-wrap">
+        <table class="econ">
+          <thead>
+            <tr>
+              <th>Style</th><th>Colorways</th>
+              <th class="num">Units</th><th class="num">Landed / unit</th>
+              <th class="num">Retail</th><th class="num">Gross margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="style">Ripstop Hooded Shell Jacket</td><td>Grey Check, Forest Green</td><td class="num tnum">100</td><td class="num tnum">$36</td><td class="num tnum">$128</td><td class="num tnum">72%</td></tr>
+            <tr><td class="style">Thermal Waffle Zip Hoodie</td><td>Forest, Heather Grey, Black</td><td class="num tnum">150</td><td class="num tnum">$23</td><td class="num tnum">$78</td><td class="num tnum">71%</td></tr>
+            <tr><td class="style">Oversized Graphic Zip Hoodie</td><td>Lavender, Black, Blush Pink</td><td class="num tnum">150</td><td class="num tnum">$25</td><td class="num tnum">$88</td><td class="num tnum">72%</td></tr>
+            <tr><td class="style">Whipstitch Beanie</td><td>Heather Grey</td><td class="num tnum">50</td><td class="num tnum">$9</td><td class="num tnum">$32</td><td class="num tnum">72%</td></tr>
+            <tr><td class="style">Heavyweight Crewneck</td><td>Oatmeal, Heather Grey <span style="color:var(--ink-mute);">(+ Sage, Soft Pink — restock)</span></td><td class="num tnum">100</td><td class="num tnum">$14</td><td class="num tnum">$48</td><td class="num tnum">71%</td></tr>
+            <tr><td class="style">Heavyweight Jogger</td><td>Oatmeal, Heather Grey <span style="color:var(--ink-mute);">(+ Sage, Soft Pink — restock)</span></td><td class="num tnum">100</td><td class="num tnum">$15</td><td class="num tnum">$48</td><td class="num tnum">69%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="margin-bars">
+        <div class="mbar-row"><span class="lbl">Ripstop Shell</span><div class="mbar-track"><div class="fill" style="width:72%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">72%</span></div>
+        <div class="mbar-row"><span class="lbl">Thermal Waffle Zip</span><div class="mbar-track"><div class="fill" style="width:71%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">71%</span></div>
+        <div class="mbar-row"><span class="lbl">Graphic Zip Hoodie</span><div class="mbar-track"><div class="fill" style="width:72%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">72%</span></div>
+        <div class="mbar-row"><span class="lbl">Whipstitch Beanie</span><div class="mbar-track"><div class="fill" style="width:72%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">72%</span></div>
+        <div class="mbar-row"><span class="lbl">Heavyweight Crewneck</span><div class="mbar-track"><div class="fill" style="width:71%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">71%</span></div>
+        <div class="mbar-row"><span class="lbl">Heavyweight Jogger</span><div class="mbar-track"><div class="fill" style="width:69%;"></div><div class="target" style="left:70%;"></div></div><span class="val tnum">69%</span></div>
+      </div>
+      <div class="margin-legend"><span class="sw"></span>70% margin reference line</div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Season totals across all 5 releases</div>
+      <div class="totals-strip">
+        <div class="t"><span class="num tnum">850</span><span class="lbl">Total units</span></div>
+        <div class="t"><span class="num tnum">~$17,050</span><span class="lbl">Total cash out</span></div>
+        <div class="t"><span class="num tnum">~$58,500</span><span class="lbl">Full sell-through revenue</span></div>
+        <div class="t"><span class="num tnum">~$40,900</span><span class="lbl">Revenue @ 70% sell-through</span></div>
+      </div>
+      <p style="font-size:.85rem;color:var(--ink-mute);margin-top:1rem;">Revenue ranges assume full sell-through vs. a conservative 70% sell-through at MOQ-only inventory, with no reorder.</p>
+    </section>
+  </section>
+
+  <!-- ===================== BRAND & CAMPAIGN ===================== -->
+  <section class="panel" id="brand" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">Positioning</div>
+      <h2>Sell the moment, not just the merchandise.</h2>
+    </div>
+
+    <div class="position-block">
+      <h2>"The day between."</h2>
+      <p>The tracksuit represents the moments between the moments people normally dress for. Not the meeting. Not the dinner. Not the party. Not the workout. It's what you wear on the way there, afterward, Sunday morning, getting coffee, working on something, meeting friends, recovering, thinking. CO-ZE becomes the uniform for the parts of life that aren't occasions.</p>
+      <div class="tag">Better days ahead. Made for the days in between.</div>
+    </div>
+
+    <section class="block">
+      <div class="block-title">Campaign story — four people, one quiet day</div>
+      <p style="max-width:62ch;color:var(--ink-soft);font-size:.95rem;margin-top:-.5rem;margin-bottom:1.2rem;">No celebrities. Casting feels aspirational but believable — people who look like they actually have somewhere to go.</p>
+      <div class="campaign-scenes">
+        <div class="scene-cell"><span class="time">06:42</span><div class="cw">Oatmeal</div><p>Apartment, natural light. Coffee, cuff, waistband, curved seam. No dialogue.</p></div>
+        <div class="scene-cell"><span class="time">10:18</span><div class="cw">Heather Grey</div><p>City. Coffee shop → train → walking. Not posing — going somewhere.</p></div>
+        <div class="scene-cell"><span class="time">15:37</span><div class="cw">Sage</div><p>Friends, record store / studio. Pieces mixed and layered — not just matching sets.</p></div>
+        <div class="scene-cell"><span class="time">19:06</span><div class="cw">Soft Pink</div><p>Golden hour, the visual hero shot. Styled deliberately unisex.</p></div>
+      </div>
+      <div class="finale-card">
+        <span class="time">11:43 PM — everyone together</span>
+        <p>Someone removes their crewneck. First time the camera catches the inside neck: "COZE — Better Days Ahead." Cut to black. CO-ZE. Better Days Ahead. FW.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Marketing rollout — a 3-week reveal, not a single launch day</div>
+      <div class="rollout-steps">
+        <div class="rollout-row"><span class="phase">Week -3</span><span class="content">"Better Days Ahead" cryptic visuals — no full tracksuit shown</span><span class="objective">Curiosity</span></div>
+        <div class="rollout-row"><span class="phase">Week -2</span><span class="content">Seam / fabric / detail macro films — "The Curve," "The Weight," "The Mark"</span><span class="objective">Product intrigue</span></div>
+        <div class="rollout-row"><span class="phase">Week -1</span><span class="content">Campaign film drops, then four color portraits by time of day</span><span class="objective">Desire</span></div>
+        <div class="rollout-row"><span class="phase">Launch week</span><span class="content">Full product + editorial + creator content goes live</span><span class="objective">Conversion</span></div>
+        <div class="rollout-row"><span class="phase">Post-launch</span><span class="content">Customer styling, founder content, UGC reposts</span><span class="objective">Social proof</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Distribution — creator seeding + three paid angles</div>
+      <div class="dist-grid">
+        <div class="card">
+          <h3>Creator strategy</h3>
+          <p style="color:var(--ink-soft);font-size:.9rem;margin:0 0 1rem;">Seed ~15–25 people whose feed already looks like CO-ZE — runners, creatives, photographers, DJs, stylists. Mostly 5K–20K followers, a few 20K–75K, 2–3 strategic placements at 75K–200K.</p>
+          <blockquote class="pull" style="font-size:1.05rem;">"Show us where CO-ZE fits into your day" — not "review our tracksuit."</blockquote>
+        </div>
+        <div>
+          <div class="angle-list">
+            <div class="angle"><span class="letter">A</span><div><h5>Aesthetic</h5><p>7-sec lifestyle film, no talking. Builds brand.</p></div></div>
+            <div class="angle"><span class="letter">B</span><div><h5>Product</h5><p>Fast macro cuts on construction + fabric. Sells design.</p></div></div>
+            <div class="angle"><span class="letter">C</span><div><h5>Fit</h5><p>Male + female, front / side / walking. Removes purchase anxiety.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="totals-strip" style="margin-top:1.5rem;">
+        <div class="t" style="grid-column:span 2;"><span class="num tnum">40–60</span><span class="lbl">Usable assets from one production day — campaign film + cutdown, 4 color films, hero editorial, lifestyle images, product + construction macros, fit images, beanie editorial, BTS</span></div>
+        <div class="t"><span class="num tnum">4–6 wks</span><span class="lbl">Content coverage from that single shoot</span></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== PRODUCTION ===================== -->
+  <section class="panel" id="production" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">Production readiness — owner: Abubacarr</div>
+      <h2>Sample Round 1 is the right stage.</h2>
+      <p class="lede">The tech pack itself flags open items that must be locked before a bulk PO.</p>
+    </div>
+
+    <div class="do-not">Do not approve bulk yet.</div>
+
+    <section class="block">
+      <div class="block-title">Open items to close before bulk approval</div>
+      <div class="checklist">
+        <div class="check-card"><div class="top"><h4>Fabric composition</h4><span class="status">Request w/ sample</span></div><p>Fiber content (100% cotton vs. blend) and GSM test report.</p></div>
+        <div class="check-card"><div class="top"><h4>Colorfastness &amp; shrinkage</h4><span class="status">TBD from mill</span></div><p>Wash / rub fastness and pre-shrink results.</p></div>
+        <div class="check-card"><div class="top"><h4>Pantone / TCX</h4><span class="status">Required</span></div><p>Lab dips required for all 4 colorways before bulk approval.</p></div>
+        <div class="check-card"><div class="top"><h4>Chest measurement method</h4><span class="status">Confirm w/ factory</span></div><p>Source size chart doesn't confirm full vs. half-chest.</p></div>
+        <div class="check-card"><div class="top"><h4>Pant grading</h4><span class="status">Placeholder only</span></div><p>No reference chart existed — current spec is a placeholder only.</p></div>
+      </div>
+
+      <div class="block-title" style="margin-top:2rem;">Before the sample arrives, be obsessive about</div>
+      <div class="obsess-chips">
+        <span class="chip">The crop (boxy, not just oversized)</span>
+        <span class="chip">Pant volume (not conventional joggers)</span>
+        <span class="chip">Curved seam presence</span>
+        <span class="chip">Cuff stack</span>
+        <span class="chip">Embroidery scale</span>
+        <span class="chip">Fleece drape</span>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">The bigger opportunity — a permanent CO-ZE design language</div>
+      <p style="color:var(--ink-soft);font-size:.95rem;max-width:62ch;margin-top:-.4rem;">COZE 001 stops being one drop and becomes the origin of design codes every future piece inherits.</p>
+      <div class="opportunity-wrap">
+        <ul class="codes-list">
+          <li>Signature curved construction</li>
+          <li>Tonal branding</li>
+          <li>Heavy fabrics</li>
+          <li>Relaxed sculpted silhouettes</li>
+          <li>Neutral colors + one unexpected soft color</li>
+          <li>Hidden "Better Days Ahead" details</li>
+        </ul>
+        <div class="card">
+          <h3>Future chapters</h3>
+          <div class="chapters">
+            <div class="chapter"><span class="id">COZE 002</span><span class="nm">Nylon set</span></div>
+            <div class="chapter"><span class="id">COZE 003</span><span class="nm">Heavyweight hoodie</span></div>
+            <div class="chapter"><span class="id">COZE 004</span><span class="nm">Outerwear</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== THE ASK ===================== -->
+  <section class="panel" id="ask" role="tabpanel">
+    <div class="panel-head">
+      <div class="eyebrow">Decisions needed from the board</div>
+      <h2>The ask.</h2>
+    </div>
+
+    <div class="ask-grid">
+      <div class="ask-card">
+        <span class="num tnum">1</span>
+        <div>
+          <h4>Confirm season</h4>
+          <p>Lock this as CO-ZE's Fall/Winter debut ("CO-ZE 001"), superseding the SS26 label on the tech pack.</p>
+        </div>
+      </div>
+      <div class="ask-card">
+        <span class="num tnum">2</span>
+        <div>
+          <h4>Approve Sample Round 1 deposit</h4>
+          <p>Pending internal sign-off per the tech pack.</p>
+          <span class="cost tnum">Tracksuit $180/sample × 2–3 &nbsp;+&nbsp; Beanie $70/sample × 2 &nbsp;+&nbsp; $80 shipping</span>
+        </div>
+      </div>
+      <div class="ask-card">
+        <span class="num tnum">3</span>
+        <div>
+          <h4>Confirm Round 1 colorway</h4>
+          <p>Recommend Heather Grey as the lead sample color to prioritize with the factory.</p>
+        </div>
+      </div>
+      <div class="ask-card">
+        <span class="num tnum">4</span>
+        <div>
+          <h4>Align workstreams to this plan</h4>
+          <p>Abubacarr locks production specs &nbsp;·&nbsp; Kevin builds the 3-week content calendar &nbsp;·&nbsp; Kobbie sets up Shopify + sales infra for "The Uniform" bundle.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="assumptions">
+      <div class="block-title">Assumptions to validate with the team</div>
+      <ul>
+        <li>Landed cost estimates assume DDP small-batch pricing from Dongguan Meiyue at 50-unit MOQ; confirm actual quotes before locking retail.</li>
+        <li>Retail pricing assumes DTC-only (Shopify) with no wholesale margin stack.</li>
+        <li>Drop dates assume a ~4-week production/QC/ship lead time ahead of each on-sale date; confirm against current PO status.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <span>CO-ZE FW26/27 — Better days ahead.</span>
+    <span>Internal plan · Abubacarr · Kevin · Kobbie</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var ids = panels.map(function(p){ return p.id; });
+
+  function activate(id, updateHash){
+    if(ids.indexOf(id) === -1) id = ids[0];
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-target') === id ? 'true' : 'false'); });
+    if(updateHash !== false){
+      history.replaceState(null, '', '#' + id);
+    }
+    try{ localStorage.setItem('coze-plan-tab', id); }catch(e){}
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activate(t.getAttribute('data-target')); });
+  });
+
+  window.addEventListener('hashchange', function(){
+    activate(location.hash.replace('#',''));
+  });
+
+  var initial = location.hash.replace('#','');
+  if(!initial){
+    try{ initial = localStorage.getItem('coze-plan-tab') || ''; }catch(e){ initial = ''; }
+  }
+  activate(initial || ids[0], false);
+})();
+</script>
+
+</body>
+</html>
