@@ -310,6 +310,18 @@
   }
 
   /* ---------- product ---------- */
+  .hero-photo{
+    width:100%;
+    aspect-ratio:16/7;
+    object-fit:cover;
+    object-position:center 30%;
+    border-radius:14px;
+    display:block;
+    margin-bottom:1.75rem;
+    border:1px solid var(--line);
+  }
+  @media (max-width:700px){.hero-photo{aspect-ratio:4/3;}}
+
   .spec-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start;}
   @media (max-width:800px){.spec-wrap{grid-template-columns:1fr;}}
   .spec-left .code{
@@ -387,6 +399,21 @@
   .beanie-compare{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem;}
   @media (max-width:700px){.beanie-compare{grid-template-columns:1fr;}}
   .tier-card{border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.5rem;background:var(--paper-raised);}
+  .tier-photo{
+    width:100%;aspect-ratio:4/3;object-fit:contain;
+    background:var(--paper-sunken);border-radius:8px;
+    margin-bottom:1rem;display:block;
+  }
+  .tier-swatch-quad{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    aspect-ratio:4/3;border-radius:8px;overflow:hidden;
+    margin-bottom:1rem;background:var(--line);
+  }
+  .tier-swatch-quad div{
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:.68rem;letter-spacing:.03em;
+    text-transform:uppercase;color:rgba(30,25,18,0.55);
+  }
   .tier-card .tier{
     font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
     padding:.25rem .55rem;border-radius:999px;display:inline-block;margin-bottom:.7rem;
@@ -450,6 +477,15 @@
   }
   .drop-node:last-child .rail .line{display:none;}
   .drop-node .content{padding-bottom:2.1rem;}
+  .drop-thumb-wrap{display:grid;grid-template-columns:1fr 96px;gap:1.25rem;align-items:start;}
+  .drop-thumb{
+    width:96px;height:96px;object-fit:cover;border-radius:10px;
+    border:1px solid var(--line);
+  }
+  @media (max-width:560px){
+    .drop-thumb-wrap{grid-template-columns:1fr 64px;gap:.8rem;}
+    .drop-thumb{width:64px;height:64px;}
+  }
   .drop-node .content .top{
     display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.5rem;
   }
@@ -476,7 +512,18 @@
   .garment-card{
     background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;
     padding:1.2rem 1.3rem;
+    overflow:hidden;
   }
+  .garment-photo{
+    display:block;width:calc(100% + 2.6rem);margin:-1.2rem -1.3rem .9rem;
+    aspect-ratio:4/3;object-fit:cover;
+  }
+  .garment-photo-duo{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    width:calc(100% + 2.6rem);margin:-1.2rem -1.3rem .9rem;
+    background:var(--line);
+  }
+  .garment-photo-duo img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;}
   .garment-card h4{font-size:1.02rem;margin-bottom:.6rem;line-height:1.3;}
   .garment-card .swatch-row{margin-bottom:.8rem;}
   .garment-card .stats{
@@ -736,6 +783,7 @@
     </div>
 
     <section class="block">
+      <img class="hero-photo" src="images/everyday-set-colorways.jpg" alt="COZE-TS-001 Semi-Oversized Tracksuit in Oatmeal, Heather Grey, Sage and Soft Pink">
       <div class="spec-wrap">
         <div class="spec-left">
           <div class="code">COZE-TS-001</div>
@@ -780,12 +828,19 @@
       <div class="block-title">Companion pieces — two beanies, two tiers, not merch</div>
       <div class="beanie-compare">
         <div class="tier-card essential">
+          <div class="tier-swatch-quad">
+            <div style="background:var(--sw-oatmeal);">Oatmeal</div>
+            <div style="background:var(--sw-heathergrey);">Heather Grey</div>
+            <div style="background:var(--sw-sage);">Sage</div>
+            <div style="background:var(--sw-softpink);">Soft Pink</div>
+          </div>
           <span class="tier">Essential — hero companion</span>
           <h4>The Everyday Beanie</h4>
           <span class="code">COZE-HB-002 — Fuzz</span>
           <p>Clean fuzzy knit, tonal self-color embroidery, no contrast trim. Extends across all four tracksuit colorways. Ships as the companion for every tracksuit sale this launch.</p>
         </div>
         <div class="tier-card limited">
+          <img class="tier-photo" src="images/handfinish-whipstitch-beanie.jpg" alt="The Handfinish Beanie — Heather Grey with cream whipstitch trim and script embroidery">
           <span class="tier">Limited — hold for follow-up</span>
           <h4>The Handfinish Beanie</h4>
           <span class="code">COZE-HB-001 — Whipstitch</span>
@@ -823,14 +878,19 @@
         <div class="drop-node">
           <div class="rail"><div class="dot">01</div><div class="line"></div></div>
           <div class="content">
-            <div class="top"><span class="name">Foundations</span><span class="date tnum">Sept 12, 2026</span><span class="badge">= COZE 001, The Uniform</span></div>
-            <div class="product">Crewneck + Jogger — Oatmeal, Heather Grey</div>
-            <div class="figs">
-              <div class="tnum">200<span>units</span></div>
-              <div class="tnum">~$2,900<span>cash out</span></div>
-              <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+            <div class="drop-thumb-wrap">
+              <div>
+                <div class="top"><span class="name">Foundations</span><span class="date tnum">Sept 12, 2026</span><span class="badge">= COZE 001, The Uniform</span></div>
+                <div class="product">Crewneck + Jogger — Oatmeal, Heather Grey</div>
+                <div class="figs">
+                  <div class="tnum">200<span>units</span></div>
+                  <div class="tnum">~$2,900<span>cash out</span></div>
+                  <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+                </div>
+                <div class="why">Opens with the lowest-cost, highest-margin, most wearable pieces to build cash and audience before asking people to spend on outerwear.</div>
+              </div>
+              <img class="drop-thumb" src="images/everyday-set-colorways.jpg" style="object-position:0% 20%;" alt="Crewneck and jogger set in Oatmeal and Heather Grey">
             </div>
-            <div class="why">Opens with the lowest-cost, highest-margin, most wearable pieces to build cash and audience before asking people to spend on outerwear.</div>
           </div>
         </div>
 
@@ -851,42 +911,57 @@
         <div class="drop-node">
           <div class="rail"><div class="dot">03</div><div class="line"></div></div>
           <div class="content">
-            <div class="top"><span class="name">Storm Layer</span><span class="date tnum">Dec 5, 2026</span><span class="badge">Holiday gifting</span></div>
-            <div class="product">Ripstop Shell Jacket + Whipstitch Beanie</div>
-            <div class="figs">
-              <div class="tnum">150<span>units</span></div>
-              <div class="tnum">~$4,050<span>cash out</span></div>
-              <div class="tnum">~$14,400 / ~$10,100<span>full sell / @70%</span></div>
+            <div class="drop-thumb-wrap">
+              <div>
+                <div class="top"><span class="name">Storm Layer</span><span class="date tnum">Dec 5, 2026</span><span class="badge">Holiday gifting</span></div>
+                <div class="product">Ripstop Shell Jacket + Whipstitch Beanie</div>
+                <div class="figs">
+                  <div class="tnum">150<span>units</span></div>
+                  <div class="tnum">~$4,050<span>cash out</span></div>
+                  <div class="tnum">~$14,400 / ~$10,100<span>full sell / @70%</span></div>
+                </div>
+                <div class="why">Lands the technical shell and beanie in early December, positioned directly into holiday gifting and peak cold.</div>
+              </div>
+              <img class="drop-thumb" src="images/ripstop-shell-greycheck-model.jpg" style="object-position:50% 15%;" alt="Ripstop Hooded Shell Jacket in Grey Check">
             </div>
-            <div class="why">Lands the technical shell and beanie in early December, positioned directly into holiday gifting and peak cold.</div>
           </div>
         </div>
 
         <div class="drop-node">
           <div class="rail"><div class="dot">04</div><div class="line"></div></div>
           <div class="content">
-            <div class="top"><span class="name">Bold Statement</span><span class="date tnum">Feb 6, 2027</span></div>
-            <div class="product">Oversized Graphic Zip Hoodie — 3 colors</div>
-            <div class="figs">
-              <div class="tnum">150<span>units</span></div>
-              <div class="tnum">~$3,750<span>cash out</span></div>
-              <div class="tnum">~$13,200 / ~$9,200<span>full sell / @70%</span></div>
+            <div class="drop-thumb-wrap">
+              <div>
+                <div class="top"><span class="name">Bold Statement</span><span class="date tnum">Feb 6, 2027</span></div>
+                <div class="product">Oversized Graphic Zip Hoodie — 3 colors</div>
+                <div class="figs">
+                  <div class="tnum">150<span>units</span></div>
+                  <div class="tnum">~$3,750<span>cash out</span></div>
+                  <div class="tnum">~$13,200 / ~$9,200<span>full sell / @70%</span></div>
+                </div>
+                <div class="why">Closes the numbered season with the boldest, most expressive piece — post-holiday, when people shop for themselves.</div>
+              </div>
+              <img class="drop-thumb" src="images/graphic-hoodie-colorways.jpg" style="object-position:20% 15%;" alt="Oversized Graphic Zip Hoodie in Blush Pink and Lavender">
             </div>
-            <div class="why">Closes the numbered season with the boldest, most expressive piece — post-holiday, when people shop for themselves.</div>
           </div>
         </div>
 
         <div class="drop-node">
           <div class="rail"><div class="dot" style="background:var(--accent2);">R</div></div>
           <div class="content">
-            <div class="top"><span class="name">Restock — Color Return</span><span class="date tnum">March 2027</span><span class="badge">Bridges to SS27</span></div>
-            <div class="product">Crewneck + Jogger — Sage, Soft Pink</div>
-            <div class="figs">
-              <div class="tnum">200<span>units</span></div>
-              <div class="tnum">~$2,900<span>cash out</span></div>
-              <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+            <div class="drop-thumb-wrap">
+              <div>
+                <div class="top"><span class="name">Restock — Color Return</span><span class="date tnum">March 2027</span><span class="badge">Bridges to SS27</span></div>
+                <div class="product">Crewneck + Jogger — Sage, Soft Pink</div>
+                <div class="figs">
+                  <div class="tnum">200<span>units</span></div>
+                  <div class="tnum">~$2,900<span>cash out</span></div>
+                  <div class="tnum">~$9,600 / ~$6,700<span>full sell / @70%</span></div>
+                </div>
+                <div class="why">Clears the remaining sweatsuit colorways, keeps the store active in the off-cycle, and bridges into SS27 planning.</div>
+              </div>
+              <img class="drop-thumb" src="images/everyday-set-colorways.jpg" style="object-position:100% 20%;" alt="Crewneck and jogger set in Sage and Soft Pink">
             </div>
-            <div class="why">Clears the remaining sweatsuit colorways, keeps the store active in the off-cycle, and bridges into SS27 planning.</div>
           </div>
         </div>
 
@@ -898,6 +973,10 @@
       <div class="lineup-grid">
 
         <div class="garment-card">
+          <div class="garment-photo-duo">
+            <img src="images/ripstop-shell-greycheck-model.jpg" style="object-position:50% 15%;" alt="Ripstop Hooded Shell Jacket in Grey Check, worn">
+            <img src="images/ripstop-shell-forest-flat.jpg" style="object-position:50% 30%;" alt="Ripstop Hooded Shell Jacket in Forest Green, flat">
+          </div>
           <h4>Ripstop Hooded Shell Jacket</h4>
           <div class="swatch-row">
             <span class="swatch check"><span class="dot"></span><span class="name">Grey Check</span></span>
@@ -927,6 +1006,7 @@
         </div>
 
         <div class="garment-card">
+          <img class="garment-photo" src="images/graphic-hoodie-colorways.jpg" style="object-position:50% 10%;" alt="Oversized Graphic Zip Hoodie in Blush Pink, Lavender and Black, front and back">
           <h4>Oversized Graphic Zip Hoodie <span style="font-weight:400;color:var(--ink-mute);font-size:.82rem;">(CO'ZE print + "inc." hit)</span></h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-lavender);"></span><span class="name">Lavender</span></span>
@@ -942,6 +1022,7 @@
         </div>
 
         <div class="garment-card">
+          <img class="garment-photo" src="images/handfinish-whipstitch-beanie.jpg" style="object-fit:contain;background:var(--paper-sunken);object-position:50% 60%;" alt="Whipstitch Beanie in Heather Grey with contrast trim">
           <h4>Whipstitch Beanie</h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-heathergrey);"></span><span class="name">Heather Grey</span></span>
@@ -955,6 +1036,7 @@
         </div>
 
         <div class="garment-card">
+          <img class="garment-photo" src="images/everyday-set-colorways.jpg" style="object-position:8% 15%;" alt="Heavyweight Crewneck in Oatmeal and Heather Grey">
           <h4>Heavyweight Crewneck</h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-oatmeal);"></span><span class="name">Oatmeal</span></span>
@@ -969,6 +1051,7 @@
         </div>
 
         <div class="garment-card">
+          <img class="garment-photo" src="images/everyday-set-colorways.jpg" style="object-position:8% 85%;" alt="Heavyweight Jogger in Oatmeal and Heather Grey">
           <h4>Heavyweight Jogger</h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-oatmeal);"></span><span class="name">Oatmeal</span></span>
