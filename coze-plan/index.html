@@ -179,7 +179,7 @@
     outline-offset:2px;
   }
 
-  main{padding:clamp(2rem,4vw,3.25rem) 0 5rem;}
+  main{padding:var(--main-pt) 0 5rem;}
   .panel{display:none;}
   .panel.active{display:block;animation:rise .35s ease both;}
   @media (prefers-reduced-motion: reduce){
@@ -214,31 +214,88 @@
   }
 
   /* ---------- overview hero ---------- */
+  :root{ --main-pt:clamp(2rem,4vw,3.25rem); }
   .hero{
-    background:var(--band-bg);
+    background:
+      linear-gradient(180deg, rgba(17,14,8,0.20) 0%, rgba(17,14,8,0.35) 45%, rgba(17,14,8,0.88) 100%),
+      url('images/ripstop-shell-greycheck-model.jpg');
+    background-size:cover;
+    background-position:center 15%;
     color:var(--band-fg);
-    border-radius:14px;
-    padding:clamp(2rem,5vw,3.5rem);
-    margin-bottom:2.25rem;
+    width:100vw;
+    position:relative;
+    left:50%;
+    margin-left:-50vw;
+    margin-top:calc(-1 * var(--main-pt));
+    margin-bottom:3rem;
+    padding:clamp(6rem,16vw,9rem) clamp(1.25rem,4vw,3rem) clamp(2.5rem,5vw,3.5rem);
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
   }
+  .hero > *{max-width:1180px;width:100%;margin-left:auto;margin-right:auto;}
   .hero .eyebrow{color:var(--band-fg-mute);}
   .hero h1{
-    font-size:clamp(2.6rem,7vw,4.6rem);
+    font-size:clamp(2.8rem,8vw,5.2rem);
     color:var(--band-fg);
-    line-height:.98;
-    margin:.5rem 0 .35rem;
+    line-height:.96;
+    margin:.5rem 0 .4rem;
+    text-shadow:0 2px 24px rgba(0,0,0,0.25);
   }
   .hero .sub{
     font-size:clamp(1.05rem,2vw,1.3rem);
     color:var(--band-fg-soft);
-    margin-bottom:.9rem;
+    margin-bottom:1.1rem;
   }
   .hero .tag{
     font-family:var(--font-display);
     font-style:italic;
     font-size:clamp(1rem,1.6vw,1.2rem);
     color:var(--sw-oatmeal);
+    margin-bottom:1.75rem;
   }
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:.85rem;}
+
+  .btn{
+    appearance:none;border:none;cursor:pointer;
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:.85rem 1.4rem;border-radius:999px;
+    display:inline-flex;align-items:center;gap:.5rem;
+    transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce){.btn{transition:none;}}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-solid{background:var(--band-fg);color:var(--band-bg);}
+  .btn-solid:hover{background:var(--sw-oatmeal);}
+  .btn-outline{background:transparent;color:var(--band-fg);border:1px solid rgba(239,230,210,0.45);}
+  .btn-outline:hover{border-color:var(--band-fg);background:rgba(239,230,210,0.08);}
+
+  /* ---------- shop-the-season tiles ---------- */
+  .shop-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    margin-bottom:2.5rem;
+  }
+  @media (max-width:900px){.shop-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:560px){.shop-grid{grid-template-columns:repeat(2,1fr);}}
+  .shop-tile{
+    position:relative;aspect-ratio:3/4;
+    background-size:cover;background-position:center;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:.9rem;color:#EFE6D2;text-align:left;
+    appearance:none;border:none;cursor:pointer;font:inherit;
+  }
+  .shop-tile::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%);
+  }
+  .shop-tile > *{position:relative;z-index:1;}
+  .shop-tile .n{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.05em;opacity:.85;}
+  .shop-tile .nm{font-family:var(--font-display);font-size:1.05rem;line-height:1.15;margin:.2rem 0 .15rem;}
+  .shop-tile .dt{font-family:var(--font-mono);font-size:.66rem;opacity:.75;}
+  .shop-tile{transition:filter .2s ease;}
+  .shop-tile:hover{filter:brightness(1.08);}
+  @media (prefers-reduced-motion: reduce){.shop-tile{transition:none;}}
 
   .kpi-strip{
     display:grid;
@@ -579,7 +636,12 @@
 
   /* ---------- brand & campaign ---------- */
   .position-block{
-    background:var(--band-bg);color:var(--band-fg);border-radius:14px;
+    background:
+      linear-gradient(100deg, rgba(17,14,8,0.94) 0%, rgba(17,14,8,0.75) 42%, rgba(17,14,8,0.35) 100%),
+      url('images/graphic-hoodie-lavender-print.jpg');
+    background-size:cover;
+    background-position:85% 15%;
+    color:var(--band-fg);border-radius:14px;
     padding:clamp(2rem,5vw,3rem);margin-bottom:2.5rem;
   }
   .position-block h2{
@@ -737,7 +799,32 @@
       <h1>CO-ZE 001</h1>
       <div class="sub">The Everyday Set — Fall/Winter Collection Board Pitch</div>
       <div class="tag">Better days ahead. Made for the days in between.</div>
+      <div class="cta-row">
+        <button class="btn btn-solid jump" data-target="season">View the drop plan →</button>
+        <button class="btn btn-outline jump" data-target="product">Meet the product</button>
+      </div>
     </div>
+
+    <section class="block">
+      <div class="block-title">Shop the season</div>
+      <div class="shop-grid">
+        <button class="shop-tile jump" data-target="season" style="background-image:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%), url('images/everyday-set-colorways.jpg'); background-position:0% 20%;">
+          <span class="n">Drop 01</span><span class="nm">Foundations</span><span class="dt">Sept 12, 2026</span>
+        </button>
+        <button class="shop-tile jump" data-target="season" style="background-image:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%), url('images/thermal-waffle-colorways.jpg'); background-position:50% 12%;">
+          <span class="n">Drop 02</span><span class="nm">Cold Front</span><span class="dt">Oct 24, 2026</span>
+        </button>
+        <button class="shop-tile jump" data-target="season" style="background-image:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%), url('images/ripstop-shell-greycheck-model.jpg'); background-position:50% 12%;">
+          <span class="n">Drop 03</span><span class="nm">Storm Layer</span><span class="dt">Dec 5, 2026</span>
+        </button>
+        <button class="shop-tile jump" data-target="season" style="background-image:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%), url('images/graphic-hoodie-lavender-print.jpg'); background-position:50% 10%;">
+          <span class="n">Drop 04</span><span class="nm">Bold Statement</span><span class="dt">Feb 6, 2027</span>
+        </button>
+        <button class="shop-tile jump" data-target="season" style="background-image:linear-gradient(180deg, rgba(17,14,8,0) 40%, rgba(17,14,8,0.82) 100%), url('images/everyday-set-colorways.jpg'); background-position:100% 20%;">
+          <span class="n">Restock</span><span class="nm">Color Return</span><span class="dt">March 2027</span>
+        </button>
+      </div>
+    </section>
 
     <div class="kpi-strip">
       <div class="kpi"><span class="num tnum">4</span><span class="lbl">Numbered drops</span></div>
@@ -897,14 +984,19 @@
         <div class="drop-node">
           <div class="rail"><div class="dot">02</div><div class="line"></div></div>
           <div class="content">
-            <div class="top"><span class="name">Cold Front</span><span class="date tnum">Oct 24, 2026</span></div>
-            <div class="product">Thermal Waffle Zip Hoodie — 3 colors</div>
-            <div class="figs">
-              <div class="tnum">150<span>units</span></div>
-              <div class="tnum">~$3,450<span>cash out</span></div>
-              <div class="tnum">~$11,700 / ~$8,200<span>full sell / @70%</span></div>
+            <div class="drop-thumb-wrap">
+              <div>
+                <div class="top"><span class="name">Cold Front</span><span class="date tnum">Oct 24, 2026</span></div>
+                <div class="product">Thermal Waffle Zip Hoodie — 3 colors</div>
+                <div class="figs">
+                  <div class="tnum">150<span>units</span></div>
+                  <div class="tnum">~$3,450<span>cash out</span></div>
+                  <div class="tnum">~$11,700 / ~$8,200<span>full sell / @70%</span></div>
+                </div>
+                <div class="why">Introduces the branded thermal hoodie as the season warms into fall — a higher price point that's still accessible.</div>
+              </div>
+              <img class="drop-thumb" src="images/thermal-waffle-colorways.jpg" style="object-position:50% 12%;" alt="Thermal Waffle Zip Hoodie in Forest, Heather Grey and Black">
             </div>
-            <div class="why">Introduces the branded thermal hoodie as the season warms into fall — a higher price point that's still accessible.</div>
           </div>
         </div>
 
@@ -941,7 +1033,7 @@
                 </div>
                 <div class="why">Closes the numbered season with the boldest, most expressive piece — post-holiday, when people shop for themselves.</div>
               </div>
-              <img class="drop-thumb" src="images/graphic-hoodie-colorways.jpg" style="object-position:20% 15%;" alt="Oversized Graphic Zip Hoodie in Blush Pink and Lavender">
+              <img class="drop-thumb" src="images/graphic-hoodie-lavender-print.jpg" style="object-position:50% 8%;" alt="Oversized Graphic Zip Hoodie in Lavender with CO'ZE print">
             </div>
           </div>
         </div>
@@ -991,6 +1083,7 @@
         </div>
 
         <div class="garment-card">
+          <img class="garment-photo" src="images/thermal-waffle-colorways.jpg" style="object-position:50% 10%;" alt="Thermal Waffle Zip Hoodie in Forest, Heather Grey and Black, front and back">
           <h4>Thermal Waffle Zip Hoodie <span style="font-weight:400;color:var(--ink-mute);font-size:.82rem;">(patch logo)</span></h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-forest);"></span><span class="name">Forest</span></span>
@@ -1006,7 +1099,7 @@
         </div>
 
         <div class="garment-card">
-          <img class="garment-photo" src="images/graphic-hoodie-colorways.jpg" style="object-position:50% 10%;" alt="Oversized Graphic Zip Hoodie in Blush Pink, Lavender and Black, front and back">
+          <img class="garment-photo" src="images/graphic-hoodie-lavender-print.jpg" style="object-position:50% 8%;" alt="Oversized Graphic Zip Hoodie in Lavender with CO'ZE print and inc. hit, front and back">
           <h4>Oversized Graphic Zip Hoodie <span style="font-weight:400;color:var(--ink-mute);font-size:.82rem;">(CO'ZE print + "inc." hit)</span></h4>
           <div class="swatch-row">
             <span class="swatch"><span class="dot" style="background:var(--sw-lavender);"></span><span class="name">Lavender</span></span>
@@ -1315,6 +1408,13 @@
 
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ activate(t.getAttribute('data-target')); });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.jump')).forEach(function(t){
+    t.addEventListener('click', function(){
+      activate(t.getAttribute('data-target'));
+      window.scrollTo({top:0, behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')});
+    });
   });
 
   window.addEventListener('hashchange', function(){
