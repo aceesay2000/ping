@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — CO-ZE Inc.</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="checkout-header">
+  <div class="row">
+    <a href="index.html" class="logo">CO-ZE <small>Inc.</small></a>
+    <div class="checkout-steps">
+      <span class="step">Bag</span> <span>›</span>
+      <span class="step active">Checkout</span> <span>›</span>
+      <span class="step">Confirmation</span>
+    </div>
+    <div class="secure-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Secure checkout
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="checkout-layout" id="checkout-layout">
+
+    <div id="checkout-form-col">
+      <div class="express-pay">
+        <button type="button" class="btn pay-apple"> Pay</button>
+        <button type="button" class="btn pay-shop">Shop Pay</button>
+      </div>
+      <div class="divider-or">or checkout with email</div>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-section">
+          <div class="head"><h2>Contact</h2></div>
+          <div class="field" id="f-email">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@email.com" autocomplete="email" required>
+            <span class="err">Enter a valid email address.</span>
+          </div>
+          <div class="checkbox-row"><input type="checkbox" id="opt-in" checked><label for="opt-in">Email me with news and offers</label></div>
+        </div>
+
+        <div class="form-section">
+          <div class="head"><h2>Shipping address</h2></div>
+          <div class="field-grid">
+            <div class="field" id="f-first"><label for="first">First name</label><input id="first" autocomplete="given-name" required><span class="err">Required</span></div>
+            <div class="field" id="f-last"><label for="last">Last name</label><input id="last" autocomplete="family-name" required><span class="err">Required</span></div>
+          </div>
+          <div class="field" id="f-address">
+            <label for="address">Address</label>
+            <input id="address" autocomplete="address-line1" placeholder="Street address" required>
+            <span class="err">Required</span>
+          </div>
+          <div class="field-grid">
+            <div class="field" id="f-city"><label for="city">City</label><input id="city" autocomplete="address-level2" required><span class="err">Required</span></div>
+            <div class="field" id="f-state"><label for="state">State</label><input id="state" autocomplete="address-level1" required><span class="err">Required</span></div>
+          </div>
+          <div class="field-grid">
+            <div class="field" id="f-zip"><label for="zip">ZIP code</label><input id="zip" autocomplete="postal-code" required><span class="err">Required</span></div>
+            <div class="field" id="f-phone"><label for="phone">Phone</label><input id="phone" autocomplete="tel" placeholder="For delivery updates" required><span class="err">Required</span></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="head"><h2>Shipping method</h2></div>
+          <label class="ship-method active">
+            <div class="l"><input type="radio" name="ship" checked><div><b>Standard</b><br><span>5–7 business days</span></div></div>
+            <b id="ship-standard-price">Free</b>
+          </label>
+          <label class="ship-method">
+            <div class="l"><input type="radio" name="ship"><div><b>Express</b><br><span>2–3 business days</span></div></div>
+            <b>$16.00</b>
+          </label>
+        </div>
+
+        <div class="form-section">
+          <div class="head"><h2>Payment</h2></div>
+          <div class="field card-icons-inline" id="f-card">
+            <label for="card">Card number</label>
+            <input id="card" inputmode="numeric" placeholder="1234 1234 1234 1234" autocomplete="cc-number" required>
+            <div class="badges"><span>VISA</span><span>MC</span><span>AMEX</span></div>
+            <span class="err">Enter a valid card number.</span>
+          </div>
+          <div class="field-grid">
+            <div class="field" id="f-exp"><label for="exp">Expiry</label><input id="exp" placeholder="MM / YY" autocomplete="cc-exp" required><span class="err">Required</span></div>
+            <div class="field" id="f-cvc"><label for="cvc">Security code</label><input id="cvc" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc" required><span class="err">Required</span></div>
+          </div>
+          <div class="field" id="f-nameoncard">
+            <label for="nameoncard">Name on card</label>
+            <input id="nameoncard" autocomplete="cc-name" required>
+            <span class="err">Required</span>
+          </div>
+          <div class="checkbox-row"><input type="checkbox" id="bill-same" checked><label for="bill-same">Billing address same as shipping</label></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="place-order" style="height:54px;">Pay now — <span id="pay-total">$0</span></button>
+        <p class="pill-note" style="margin-top:16px;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your payment info is encrypted and never stored. This is a demo store — no real charge will occur.</p>
+      </form>
+    </div>
+
+    <aside class="order-summary-checkout" id="order-summary">
+      <h3>Order Summary</h3>
+      <div id="mini-lines"></div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">$0</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="co-shipping">Free</span></div>
+      <div class="summary-row total"><span>Total</span><span id="co-total">$0</span></div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
